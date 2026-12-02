@@ -8,6 +8,13 @@ const option = {
     maxAge: 1000 * 60 * 60 * 24
 }
 
+export const getCurrentUser = async (req, res) => {
+    return res.status(200).json({
+        success: true,
+        user: { name: req.user.name, email: req.user.email },
+    })
+}
+
 export const signup = async (req, res) => {
     try {
         const { name, email, password } = req.body ?? {}

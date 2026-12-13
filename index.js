@@ -6,6 +6,7 @@ import cookieParser from "cookie-parser"
 import { connectDb } from "./src/config/db.js"
 import productRoute from "./src/routes/product.route.js"
 import cartRoute from "./src/routes/cart.route.js"
+import orderRoute from "./src/routes/order.route.js"
 import cors from "cors"
 const app = express()
 const port = 4000
@@ -21,6 +22,7 @@ app.use(cors({
 app.use("/api/user", userRoute)
 app.use("/api/product", productRoute)
 app.use("/api/cart", cartRoute)
+app.use("/api/order", orderRoute)
 
 
 connectDb().then(() => {
